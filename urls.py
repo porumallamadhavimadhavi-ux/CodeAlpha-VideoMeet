@@ -1,22 +1,28 @@
-from django.urls import path
-from .views import home, login_page, signup_page, dashboard, profile, edit_profile, create_meeting, join_meeting, meeting_history, delete_meeting, whiteboard, meeting_room, logout_page
+"""
+URL configuration for config project.
 
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/6.0/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 urlpatterns = [
-    path('', home, name='home'),
-    path('login/', login_page, name='login'),
-    path('signup/', signup_page, name='signup'),
-    path('dashboard/', dashboard, name='dashboard'),
-    path('profile/', profile, name='profile'),
-    path('edit-profile/', edit_profile, name='edit_profile'),
-    path('create-meeting/', create_meeting, name='create_meeting'),
-    path('join-meeting/', join_meeting, name='join_meeting'),
-    path('meeting-history/', meeting_history, name='meeting_history'),
-    path('whiteboard/', whiteboard, name='whiteboard'),
-    path('meeting-room/', meeting_room, name='meeting_room'),
-    path(
-    'delete-meeting/<int:meeting_id>/',
-    delete_meeting,
-    name='delete_meeting'
-),
-    path('logout/', logout_page, name='logout'),
+    path('admin/', admin.site.urls),
+    path('', include('meetings.urls')),
 ]
+urlpatterns += static(
+    settings.MEDIA_URL,
+    document_root=settings.MEDIA_ROOT
+)
